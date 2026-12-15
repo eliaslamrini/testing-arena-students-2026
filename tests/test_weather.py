@@ -16,6 +16,9 @@ from weather import (
 def test_parse_time_regular_time():
     assert parse_time("14:21") == 861
 
+def test_parse_time_mitternacht():
+    assert parse_time("00:00") == 0
+
 
 def test_parse_measurement_regular_line():
     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
