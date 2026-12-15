@@ -63,3 +63,15 @@ def test_parse_time_invalid_hour():
 def test_parse_time_invalid_minute():
     with pytest.raises(ValueError):
         parse_time("12:60")
+
+def test_filter_by_temperature_includes_boundaries():
+    measurements = [
+        ("Köln", 600, 10.0),
+        ("Bonn", 700, 20.0),
+        ("Berlin", 800, 30.0),
+    ]
+
+    result = filter_by_temperature(measurements, 10.0, 30.0)
+
+    assert result == measurements
+    
