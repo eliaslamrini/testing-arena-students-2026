@@ -55,15 +55,15 @@ def test_hottest_measurement_with_unique_maximum():
 
     assert hottest_measurement(measurements) == ("Düsseldorf", 720, 25.0)
 
-
+##1
 def test_parse_time_invalid_hour():
     with pytest.raises(ValueError):
         parse_time("24:00")
-
+##2
 def test_parse_time_invalid_minute():
     with pytest.raises(ValueError):
         parse_time("12:60")
-
+##3
 def test_filter_by_temperature_includes_boundaries():
     measurements = [
         ("Köln", 600, 10.0),
@@ -74,4 +74,3 @@ def test_filter_by_temperature_includes_boundaries():
     result = filter_by_temperature(measurements, 10.0, 30.0)
 
     assert result == measurements
-    
