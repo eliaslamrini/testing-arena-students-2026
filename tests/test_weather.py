@@ -53,3 +53,10 @@ def test_hottest_measurement_with_unique_maximum():
     ]
 
     assert hottest_measurement(measurements) == ("Düsseldorf", 720, 25.0)
+
+
+def test_parse_time_invalid_hour():
+    import pytest
+
+    with pytest.raises(ValueError):
+        parse_time("24:00")
