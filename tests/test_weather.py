@@ -60,3 +60,9 @@ def test_parse_time_invalid_hour():
 
     with pytest.raises(ValueError):
         parse_time("24:00")
+
+def test_parse_time_invalid_minute():
+    import pytest
+
+    with pytest.raises(ValueError):
+        parse_time("12:60")
