@@ -74,3 +74,12 @@ def test_filter_by_temperature_includes_boundaries():
     result = filter_by_temperature(measurements, 10.0, 30.0)
 
     assert result == measurements
+
+##4
+def test_average_temperature_one_measurement():
+    measurements = [
+        ("Köln", 600, 20.0),
+    ]
+
+    assert average_temperature(measurements, "Köln") == 20.0
+    
